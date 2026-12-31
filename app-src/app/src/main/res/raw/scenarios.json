@@ -1,0 +1,1395 @@
+{
+  "version": 1,
+  "scenarios": [
+    {
+      "id": "cafe",
+      "title": "Στο καφέ",
+      "titleEn": "At the café",
+      "blurb": "Order a drink and make a little small talk",
+      "level": "basic",
+      "startNode": "greet",
+      "nodes": {
+        "greet": {
+          "el": "Καλημέρα σου! Καλώς όρισες. Τι θα ήθελες να πιεις;",
+          "en": "Good morning! Welcome. What would you like to drink?",
+          "translit": "Kaliméra sou! Kalós oríses. Ti tha ítheles na pies?",
+          "hint": "Say what you'd like — e.g. «Έναν καφέ, παρακαλώ.»",
+          "branches": [
+            {
+              "match": [
+                "καφέ",
+                "kafé",
+                "coffee"
+              ],
+              "go": "coffee"
+            },
+            {
+              "match": [
+                "τσάι",
+                "tsai",
+                "tea"
+              ],
+              "go": "tea"
+            },
+            {
+              "match": [
+                "νερό",
+                "neró",
+                "water"
+              ],
+              "go": "water"
+            }
+          ],
+          "default": "help",
+          "corrections": [
+            {
+              "if": [
+                "θέλω καφέ"
+              ],
+              "el": "Στο καφέ λέμε: «Έναν καφέ, παρακαλώ.»",
+              "en": "At the café we say: «Énan kafé, parakaló.»",
+              "translit": "",
+              "hint": "",
+              "retry": "greet"
+            }
+          ],
+          "end": false
+        },
+        "coffee": {
+          "el": "Έναν ελληνικό καφέ, τι ωραία! Να 'σαι καλά. Θέλεις και κάτι γλυκό μαζί;",
+          "en": "A Greek coffee, how nice! Would you like something sweet with it?",
+          "translit": "Énan ellinikó kafé, ti omórfa! Na 'sai kalá. Théles kai kati glykó mazí?",
+          "hint": "Answer yes or no — «Ναι, ευχαριστώ.» or «Όχι, ευχαριστώ.»",
+          "branches": [
+            {
+              "match": [
+                "γλυκό",
+                "glykó",
+                "ναι",
+                "yes"
+              ],
+              "go": "sweet"
+            },
+            {
+              "match": [
+                "όχι",
+                "ochi",
+                "δεν",
+                "den"
+              ],
+              "go": "day"
+            }
+          ],
+          "default": "day",
+          "corrections": [],
+          "end": false
+        },
+        "tea": {
+          "el": "Ένα φρέσκο τσάι, τι ωραία! Να 'σαι καλά.",
+          "en": "A fresh tea, how nice! Bless you.",
+          "translit": "Éna frésko tsai, ti omórfa! Na 'sai kalá.",
+          "hint": "Yiayia asks how your day is going next.",
+          "branches": [],
+          "default": "day",
+          "corrections": [],
+          "end": false
+        },
+        "water": {
+          "el": "Ένα νερό, με χαρά! Μένεις κοντά;",
+          "en": "A water, with pleasure! Do you live nearby?",
+          "translit": "Éna neró, me hará! Meneis kontá?",
+          "hint": "Answer — «Ναι, μένω κοντά.» or «Όχι, είμαι τουρίστας.»",
+          "branches": [
+            {
+              "match": [
+                "ναι",
+                "yes",
+                "μένω",
+                "melo"
+              ],
+              "go": "near"
+            },
+            {
+              "match": [
+                "όχι",
+                "ochi",
+                "τουρίστα",
+                "turista"
+              ],
+              "go": "tourist"
+            }
+          ],
+          "default": "day",
+          "corrections": [],
+          "end": false
+        },
+        "sweet": {
+          "el": "Τι ωραίο! Είναι γλυκό μαζί με τον καφέ σου.",
+          "en": "How lovely! A sweet with your coffee.",
+          "translit": "Ti omórfo! Íne glykó mazí me ton kafé sou.",
+          "hint": "Yiayia asks how your day is going next.",
+          "branches": [],
+          "default": "day",
+          "corrections": [],
+          "end": false
+        },
+        "day": {
+          "el": "Πώς περνάει η μέρα σου;",
+          "en": "How is your day going?",
+          "translit": "Pós pernáei i míra sou?",
+          "hint": "Say how it is — «Καλή, ευχαριστώ.» or «Κούραση.»",
+          "branches": [
+            {
+              "match": [
+                "καλή",
+                "kali",
+                "καλά",
+                "kala"
+              ],
+              "go": "day_good"
+            },
+            {
+              "match": [
+                "κούραση",
+                "kourasi",
+                "κούρασ",
+                "kouras"
+              ],
+              "go": "day_tired"
+            }
+          ],
+          "default": "day_good",
+          "corrections": [],
+          "end": false
+        },
+        "day_good": {
+          "el": "Πολύ καλά! Χαιρόμαι που σε βλέπω.",
+          "en": "Very good! I'm glad to see you.",
+          "translit": "Poly kalá! Hairómai pou se vlépo.",
+          "hint": "Wrap up politely — «Τα λέμε!»",
+          "branches": [],
+          "default": "bye",
+          "corrections": [],
+          "end": false
+        },
+        "day_tired": {
+          "el": "Κούραση; Κατάλαβα. Ένα ζεστό τσάι βοηθάει.",
+          "en": "Tired? I understand. A hot tea helps.",
+          "translit": "Koúrasi? Katalava. Éna zestó tsai vitháei.",
+          "hint": "Yiayia wraps up next.",
+          "branches": [],
+          "default": "bye",
+          "corrections": [],
+          "end": false
+        },
+        "near": {
+          "el": "Τι ωραίο! Λοιπόν, γείτονας. Πόσο καιρό μένεις εδώ;",
+          "en": "How nice! A neighbor then. How long have you lived here?",
+          "translit": "Ti omórfo! Loipón yítonas. Póso keiró meneis edó;",
+          "hint": "Answer — «Πολύ καιρό.» or «Λίγο καιρό.»",
+          "branches": [
+            {
+              "match": [
+                "πολύ",
+                "poly"
+              ],
+              "go": "bye"
+            },
+            {
+              "match": [
+                "λίγο",
+                "ligo"
+              ],
+              "go": "bye"
+            }
+          ],
+          "default": "bye",
+          "corrections": [],
+          "end": false
+        },
+        "tourist": {
+          "el": "Αχ, τουρίστα! Λοιπόν είναι εντάξει. Δες την αγορά δεξιά.",
+          "en": "Ah, a tourist! Then it's fine. See the market to the right.",
+          "translit": "A, turída! Loipón íne endáxi. Des ti agorá dexiá.",
+          "hint": "Say thanks — «Ευχαριστώ πολύ!»",
+          "branches": [],
+          "default": "bye",
+          "corrections": [],
+          "end": false
+        },
+        "help": {
+          "el": "Μη βιάζεσαι. Πες μου μόνο: καφέ, τσάι, ή νερό;",
+          "en": "No rush. Just tell me: coffee, tea, or water?",
+          "translit": "Miaziázesai. Pes mou móno: kafé, tsai, i neró?",
+          "hint": "Pick one: «καφέ», «τσάι», or «νερό».",
+          "branches": [
+            {
+              "match": [
+                "καφέ",
+                "kafé"
+              ],
+              "go": "coffee"
+            },
+            {
+              "match": [
+                "τσάι",
+                "tsai"
+              ],
+              "go": "tea"
+            },
+            {
+              "match": [
+                "νερό",
+                "neró"
+              ],
+              "go": "water"
+            }
+          ],
+          "default": "bye",
+          "corrections": [],
+          "end": false
+        },
+        "bye": {
+          "el": "Σ'ευχαριστώ που ήρθες! Θέλεις τον λογαριασμό;",
+          "en": "Thank you for coming! Would you like the bill?",
+          "translit": "Se efharistó pou írthes! Théles ton logariasmó?",
+          "hint": "Ask for the bill or say goodbye — «Τον λογαριασμό» / «Τα λέμε!»",
+          "branches": [
+            {
+              "match": [
+                "λογαριασμ",
+                "logariasm"
+              ],
+              "go": "bill"
+            },
+            {
+              "match": [
+                "τα λέμε",
+                "sta léme",
+                "αντίο",
+                "antío"
+              ],
+              "go": "end"
+            }
+          ],
+          "default": "end",
+          "corrections": [],
+          "end": false
+        },
+        "bill": {
+          "el": "Ορίστε, είσαι εδώ. Καλή σου μέρα!",
+          "en": "Here you are. Have a good day!",
+          "translit": "Oríte, íse edó. Kalí sou míra!",
+          "hint": "",
+          "branches": [],
+          "default": null,
+          "corrections": [],
+          "end": true
+        },
+        "end": {
+          "el": "Τα λέμε! Αν ήρθες ξανά, θα σε περιμένω. Αντίο!",
+          "en": "See you! If you come again, I'll be waiting. Goodbye!",
+          "translit": "Ta léme! An írthes kaná, tha se periméno. Antío!",
+          "hint": "",
+          "branches": [],
+          "default": null,
+          "corrections": [],
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "market",
+      "title": "Στην αγορά",
+      "titleEn": "At the market",
+      "blurb": "Buy some produce and ask the price",
+      "level": "basic",
+      "startNode": "greet",
+      "nodes": {
+        "greet": {
+          "el": "Καλημέρα! Τι θέλεις σήμερα;",
+          "en": "Good morning! What would you like today?",
+          "translit": "Kaliméra! Ti théles símera?",
+          "hint": "Ask for something — «Ντομάτες, παρακαλώ.»",
+          "branches": [
+            {
+              "match": [
+                "ντομάτε",
+                "ntomate",
+                "tomate"
+              ],
+              "go": "tomatoes"
+            },
+            {
+              "match": [
+                "πατάτε",
+                "patate",
+                "potate"
+              ],
+              "go": "potatoes"
+            },
+            {
+              "match": [
+                "τυρί",
+                "tyri",
+                "tyrí"
+              ],
+              "go": "cheese"
+            }
+          ],
+          "default": "help",
+          "corrections": [],
+          "end": false
+        },
+        "tomatoes": {
+          "el": "Ντομάτες, τι ωραία! Έχουμε φρέσκες σήμερα. Πόσα κιλά;",
+          "en": "Tomatoes, how nice! We have fresh ones today. How many kilos?",
+          "translit": "Ntomátes, ti omórfa! Éhoume frékes símera. Póra kilá?",
+          "hint": "Say a number — «Ένα κιλό» or «Δύο κιλά.»",
+          "branches": [
+            {
+              "match": [
+                "ένα",
+                "ena"
+              ],
+              "go": "one"
+            },
+            {
+              "match": [
+                "δύο",
+                "dio"
+              ],
+              "go": "two"
+            }
+          ],
+          "default": "one",
+          "corrections": [],
+          "end": false
+        },
+        "potatoes": {
+          "el": "Πατάτες, κλασικό! Έχουμε και γλυκές πατάτες. Θέλεις;",
+          "en": "Potatoes, a classic! We have sweet ones too. Would you like some?",
+          "translit": "Patátes, klasikó! Éhoume kai glykes patátes. Théles?",
+          "hint": "Answer — «Ναι, δώσε μου ένα κιλό.» or «Όχι, ευχαριστώ.»",
+          "branches": [
+            {
+              "match": [
+                "ναι",
+                "yes"
+              ],
+              "go": "one"
+            },
+            {
+              "match": [
+                "όχι",
+                "ochi"
+              ],
+              "go": "price"
+            }
+          ],
+          "default": "price",
+          "corrections": [],
+          "end": false
+        },
+        "cheese": {
+          "el": "Τυρί, εντάξει! Έχουμε φέτα σήμερα. Θέλεις να δοκιμάσεις;",
+          "en": "Cheese, alright! We have feta today. Would you like to try some?",
+          "translit": "Tirí, endáxi! Éhoume féta símera. Théles na dokimáseis?",
+          "hint": "Answer — «Ναι, παρακαλώ.» or «Όχι, ευχαριστώ.»",
+          "branches": [
+            {
+              "match": [
+                "ναι",
+                "yes"
+              ],
+              "go": "one"
+            },
+            {
+              "match": [
+                "όχι",
+                "ochi"
+              ],
+              "go": "price"
+            }
+          ],
+          "default": "price",
+          "corrections": [],
+          "end": false
+        },
+        "one": {
+          "el": "Ένα κιλό, ορίστε. Άλλο κάτι;",
+          "en": "One kilo, here you are. Anything else?",
+          "translit": "Éna kiló, oríte. Alo kati?",
+          "hint": "Say yes or no — «Ναι, τυρί.» or «Όχι, ευχαριστώ.»",
+          "branches": [
+            {
+              "match": [
+                "τυρί",
+                "tyri"
+              ],
+              "go": "cheese"
+            },
+            {
+              "match": [
+                "όχι",
+                "ochi",
+                "δεν",
+                "den"
+              ],
+              "go": "price"
+            }
+          ],
+          "default": "price",
+          "corrections": [],
+          "end": false
+        },
+        "two": {
+          "el": "Δύο κιλά, υπέροχα! Ορίστε. Θέλεις και κάτι άλλο;",
+          "en": "Two kilos, wonderful! Here you are. Would you like anything else?",
+          "translit": "Dío kilá, ipéroha! Oríte. Théles kai kati alo?",
+          "hint": "Say yes or no — «Ναι» or «Όχι, ευχαριστώ.»",
+          "branches": [
+            {
+              "match": [
+                "ναι",
+                "yes"
+              ],
+              "go": "one"
+            },
+            {
+              "match": [
+                "όχι",
+                "ochi",
+                "δεν",
+                "den"
+              ],
+              "go": "price"
+            }
+          ],
+          "default": "price",
+          "corrections": [],
+          "end": false
+        },
+        "price": {
+          "el": "Σύνολο: δώδεκα ευρώ. Θέλεις απόδειξη;",
+          "en": "Total: twelve euros. Would you like a receipt?",
+          "translit": "Sýnolo: dódheka evró. Théles apódexi?",
+          "hint": "Ask or refuse — «Ναι, παρακαλώ.» or «Όχι, ευχαριστώ.»",
+          "branches": [
+            {
+              "match": [
+                "ναι",
+                "yes"
+              ],
+              "go": "thanks"
+            },
+            {
+              "match": [
+                "όχι",
+                "ochi"
+              ],
+              "go": "thanks"
+            }
+          ],
+          "default": "thanks",
+          "corrections": [],
+          "end": false
+        },
+        "thanks": {
+          "el": "Ορίστε. Σ'ευχαριστώ! Την επόμενη φορά.",
+          "en": "Here you are. Thank you! Until next time.",
+          "translit": "Oríte. Se efharistó! Ti epómeni forá.",
+          "hint": "Say goodbye — «Αντίο!» or «Τα λέμε!»",
+          "branches": [
+            {
+              "match": [
+                "αντίο",
+                "antío",
+                "τα λέμε",
+                "sta léme"
+              ],
+              "go": "end"
+            }
+          ],
+          "default": "end",
+          "corrections": [],
+          "end": false
+        },
+        "help": {
+          "el": "Πες μου μόνο τι θέλεις: ντομάτες, πατάτες, ή τυρί;",
+          "en": "Just tell me what you want: tomatoes, potatoes, or cheese?",
+          "translit": "Pes mou móno ti théles: ntomátes, patátes, i tirí?",
+          "hint": "Pick one: «ντομάτες», «πατάτες», or «τυρί».",
+          "branches": [
+            {
+              "match": [
+                "ντομάτε",
+                "ntomate"
+              ],
+              "go": "tomatoes"
+            },
+            {
+              "match": [
+                "πατάτε",
+                "patate"
+              ],
+              "go": "potatoes"
+            },
+            {
+              "match": [
+                "τυρί",
+                "tyri"
+              ],
+              "go": "cheese"
+            }
+          ],
+          "default": "thanks",
+          "corrections": [],
+          "end": false
+        },
+        "end": {
+          "el": "Τα λέμε! Καλή σου μέρα!",
+          "en": "See you! Have a good day!",
+          "translit": "Ta léme! Kalí sou míra!",
+          "hint": "",
+          "branches": [],
+          "default": null,
+          "corrections": [],
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "friend",
+      "title": "Με ένα φίλο",
+      "titleEn": "Meeting a friend",
+      "blurb": "Greet a friend and catch up",
+      "level": "basic",
+      "startNode": "greet",
+      "nodes": {
+        "greet": {
+          "el": "Γεια σου! Πόσο καιρό! Πώς είσαι;",
+          "en": "Hey! It's been ages! How are you?",
+          "translit": "Ya su! Póso keró! Pós íse?",
+          "hint": "Say how you are — «Είμαι καλά, εσύ;»",
+          "branches": [
+            {
+              "match": [
+                "καλά",
+                "kala",
+                "καλή",
+                "kali"
+              ],
+              "go": "good"
+            },
+            {
+              "match": [
+                "κούραση",
+                "kourasi",
+                "κούρασ",
+                "kouras"
+              ],
+              "go": "tired"
+            }
+          ],
+          "default": "good",
+          "corrections": [
+            {
+              "if": [
+                "είμαι καλός"
+              ],
+              "el": "Λένε «Είμαι καλά» — όχι «είμαι καλός» εδώ!",
+              "en": "We say «Eímai kalá» — not «eímai kalós» here!",
+              "translit": "",
+              "hint": "",
+              "retry": "greet"
+            }
+          ],
+          "end": false
+        },
+        "good": {
+          "el": "Τι ωραίο που είσαι καλά! Τι καινούργιο;",
+          "en": "So glad you're well! What's new?",
+          "translit": "Ti omórfo pou íse kalá! Ti kenúrgio?",
+          "hint": "Tell me something — «Δουλεύω» or «Σπούδάζω.»",
+          "branches": [
+            {
+              "match": [
+                "δουλεύω",
+                "dulevo",
+                "δουλειά",
+                "duleiá"
+              ],
+              "go": "work"
+            },
+            {
+              "match": [
+                "σπούδάζω",
+                "spudazo",
+                "σχολείο",
+                "scholio"
+              ],
+              "go": "study"
+            }
+          ],
+          "default": "news",
+          "corrections": [],
+          "end": false
+        },
+        "tired": {
+          "el": "Κούραση; Κατάλαβα. Θέλεις καφέ;",
+          "en": "Tired? I understand. Would you like a coffee?",
+          "translit": "Koúrasi? Katalava. Théles kafé?",
+          "hint": "Accept or decline — «Ναι, παρακαλώ.» or «Όχι, ευχαριστώ.»",
+          "branches": [
+            {
+              "match": [
+                "ναι",
+                "yes"
+              ],
+              "go": "coffee"
+            },
+            {
+              "match": [
+                "όχι",
+                "ochi"
+              ],
+              "go": "news"
+            }
+          ],
+          "default": "news",
+          "corrections": [],
+          "end": false
+        },
+        "work": {
+          "el": "Δουλειά! Καλή τύχη! Πώς πάει;",
+          "en": "Work! Good luck! How's it going?",
+          "translit": "Duleiá! Kalí tíhi! Pós páei?",
+          "hint": "Answer — «Καλά πάει.» or «Δεν είναι εύκολο.»",
+          "branches": [
+            {
+              "match": [
+                "καλά",
+                "kala"
+              ],
+              "go": "news"
+            },
+            {
+              "match": [
+                "δεν",
+                "den"
+              ],
+              "go": "news"
+            }
+          ],
+          "default": "news",
+          "corrections": [],
+          "end": false
+        },
+        "study": {
+          "el": "Σπουδές! Ωραία. Τι μελετάς;",
+          "en": "Studies! Nice. What are you studying?",
+          "translit": "Spoudés! Omórfa. Ti meletás?",
+          "hint": "Say what — «Μηχανική» or «Ιατρική.»",
+          "branches": [
+            {
+              "match": [
+                "μηχανικ",
+                "ihanik"
+              ],
+              "go": "news"
+            },
+            {
+              "match": [
+                "ιατρικ",
+                "iatrik"
+              ],
+              "go": "news"
+            }
+          ],
+          "default": "news",
+          "corrections": [],
+          "end": false
+        },
+        "coffee": {
+          "el": "Ορίστε, καφές! Πες μου, τι καινούργιο;",
+          "en": "Here, coffee! Tell me, what's new?",
+          "translit": "Oríte, kafés! Pes mou, ti kenúrgio?",
+          "hint": "Tell me anything — «Δουλεύω» or «Σπούδάζω.»",
+          "branches": [
+            {
+              "match": [
+                "δουλεύω",
+                "dulevo",
+                "δουλειά",
+                "duleiá"
+              ],
+              "go": "work"
+            },
+            {
+              "match": [
+                "σπούδάζω",
+                "spudazo",
+                "σχολείο",
+                "scholio"
+              ],
+              "go": "study"
+            }
+          ],
+          "default": "news",
+          "corrections": [],
+          "end": false
+        },
+        "news": {
+          "el": "Ωραία! Χαιρόμαι που σε βλέπω. Ας βγούμε κάποτε!",
+          "en": "Nice! I'm glad to see you. Let's go out sometime!",
+          "translit": "Omórfa! Hairómai pou se vlépo. As vgoume káporta!",
+          "hint": "Agree — «Ναι, οπωσδήποτε!»",
+          "branches": [
+            {
+              "match": [
+                "ναι",
+                "yes",
+                "οπωσδήποτε",
+                "oposdípote"
+              ],
+              "go": "bye"
+            }
+          ],
+          "default": "bye",
+          "corrections": [],
+          "end": false
+        },
+        "bye": {
+          "el": "Τα λέμε σύντομα! Φιλήστε!",
+          "en": "See you soon! Kisses!",
+          "translit": "Ta léme sínontoma! Filíste!",
+          "hint": "",
+          "branches": [],
+          "default": null,
+          "corrections": [],
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "food",
+      "title": "Στο ταβερνάκι",
+      "titleEn": "At the taverna",
+      "blurb": "Order food and ask what Yiayia recommends",
+      "level": "intermediate",
+      "startNode": "greet",
+      "nodes": {
+        "greet": {
+          "el": "Καλησπέρα σας! Καλώς ήρθατε. Έχετε κρατήσει;",
+          "en": "Good evening! Welcome. Do you have a reservation?",
+          "translit": "Kalispéra sas! Kalós írthate. Échete krátishei?",
+          "hint": "Answer — «Όχι, τραπέζι για δύο.»",
+          "branches": [
+            {
+              "match": [
+                "δύο",
+                "dio"
+              ],
+              "go": "table"
+            },
+            {
+              "match": [
+                "όχι",
+                "ochi"
+              ],
+              "go": "table"
+            }
+          ],
+          "default": "table",
+          "corrections": [],
+          "end": false
+        },
+        "table": {
+          "el": "Ορίστε, τραπέζι για δύο. Ορίστε το μενού. Τι επιθυμείτε;",
+          "en": "Here, a table for two. Here's the menu. What would you like?",
+          "translit": "Oríte, trapézi ya dío. Oríte to menu. Ti epithimíte?",
+          "hint": "Ask for a recommendation or order — «Τι συστήνετε;»",
+          "branches": [
+            {
+              "match": [
+                "συστήνετε",
+                "sistíne",
+                "προτείν",
+                "propin"
+              ],
+              "go": "recommend"
+            },
+            {
+              "match": [
+                "σουβλάκι",
+                "souvlaki"
+              ],
+              "go": "souvlaki"
+            },
+            {
+              "match": [
+                "σαλάτα",
+                "salata",
+                "saláta"
+              ],
+              "go": "salad"
+            }
+          ],
+          "default": "recommend",
+          "corrections": [],
+          "end": false
+        },
+        "recommend": {
+          "el": "Σας προτείνω μουσακά — είναι πολύ νόστιμο.",
+          "en": "I recommend the moussaka — it's very tasty.",
+          "translit": "Sas propino mousaká — íne poly nóstico.",
+          "hint": "Order it or ask another — «Ναι, μουσακά.» or «Άλλο;»",
+          "branches": [
+            {
+              "match": [
+                "μουσακά",
+                "mousaká"
+              ],
+              "go": "order"
+            },
+            {
+              "match": [
+                "άλλο",
+                "alo"
+              ],
+              "go": "order"
+            }
+          ],
+          "default": "order",
+          "corrections": [],
+          "end": false
+        },
+        "souvlaki": {
+          "el": "Σουβλάκι, εξαιρετική επιλογή! Με πατάτες;",
+          "en": "Souvlaki, an excellent choice! With fries?",
+          "translit": "Souvlaki, exairetikí epilogí! Me patátes?",
+          "hint": "Answer — «Ναι, με πατάτες.» or «Όχι, ευχαριστώ.»",
+          "branches": [
+            {
+              "match": [
+                "ναι",
+                "yes"
+              ],
+              "go": "order"
+            },
+            {
+              "match": [
+                "όχι",
+                "ochi"
+              ],
+              "go": "order"
+            }
+          ],
+          "default": "order",
+          "corrections": [],
+          "end": false
+        },
+        "salad": {
+          "el": "Σαλάτα, ελαφρύ! Τι σάλτσα θέλεις;",
+          "en": "Salad, light! What dressing would you like?",
+          "translit": "Saláta, elafrí! Ti sáltsa théles?",
+          "hint": "Say — «Βασικό, ευχαριστώ.»",
+          "branches": [
+            {
+              "match": [
+                "βασικό",
+                "vasiko"
+              ],
+              "go": "order"
+            }
+          ],
+          "default": "order",
+          "corrections": [],
+          "end": false
+        },
+        "order": {
+          "el": "Ορίστε, τα παραγγείλατε. Θέλεις κάτι να πιεις;",
+          "en": "Alright, you've ordered. Would you like something to drink?",
+          "translit": "Oríte, ta parangílate. Théles kati na pies?",
+          "hint": "Order a drink — «Ένα νερό», «Ένα κρασί», or «μία μπύρα.»",
+          "branches": [
+            {
+              "match": [
+                "νερό",
+                "neró",
+                "water"
+              ],
+              "go": "drink"
+            },
+            {
+              "match": [
+                "κρασί",
+                "krasi",
+                "wine"
+              ],
+              "go": "drink"
+            },
+            {
+              "match": [
+                "μπίρα",
+                "bira",
+                "μπί",
+                "bi"
+              ],
+              "go": "drink"
+            }
+          ],
+          "default": "drink",
+          "corrections": [],
+          "end": false
+        },
+        "drink": {
+          "el": "Ορίστε, τα ποτά! Θέλεις επιδόρπιο;",
+          "en": "Here are your drinks! Would you like dessert?",
+          "translit": "Oríte, ta potá! Théles epidórpio?",
+          "hint": "Answer — «Ναι, γλυκό.» or «Όχι, τον λογαριασμό.»",
+          "branches": [
+            {
+              "match": [
+                "γλυκό",
+                "glyko",
+                "ναι",
+                "yes"
+              ],
+              "go": "dessert"
+            },
+            {
+              "match": [
+                "λογαριασμ",
+                "logariasm",
+                "όχι",
+                "ochi"
+              ],
+              "go": "bill"
+            }
+          ],
+          "default": "bill",
+          "corrections": [],
+          "end": false
+        },
+        "dessert": {
+          "el": "Ένα γλυκό, τι ωραίο! Σας φέρνω ρυζόγαλο;",
+          "en": "A dessert, how nice! Shall I bring rice pudding?",
+          "translit": "Éna glykó, ti omórfo! Sas fernó rizógalo?",
+          "hint": "Accept or go to the bill — «Ναι» or «Όχι, τον λογαριασμό.»",
+          "branches": [
+            {
+              "match": [
+                "ναι",
+                "yes"
+              ],
+              "go": "bill"
+            },
+            {
+              "match": [
+                "όχι",
+                "ochi",
+                "λογαριασμ"
+              ],
+              "go": "bill"
+            }
+          ],
+          "default": "bill",
+          "corrections": [],
+          "end": false
+        },
+        "bill": {
+          "el": "Ορίστε τον λογαριασμό. Ήταν νόστιμο;",
+          "en": "Here's the bill. Was it delicious?",
+          "translit": "Oríte ton logariasmó. Ítan nóstico?",
+          "hint": "Answer — «Ναι, πολύ νόστιμο.»",
+          "branches": [
+            {
+              "match": [
+                "νόστιμο",
+                "nostimo",
+                "ναι",
+                "yes"
+              ],
+              "go": "thanks"
+            }
+          ],
+          "default": "thanks",
+          "corrections": [],
+          "end": false
+        },
+        "thanks": {
+          "el": "Σ'ευχαριστώ! Καλή σας βραδιά!",
+          "en": "Thank you! Have a good evening!",
+          "translit": "Se efharistó! Kalí sas vradiá!",
+          "hint": "",
+          "branches": [],
+          "default": null,
+          "corrections": [],
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "family",
+      "title": "Με την οικογένεια",
+      "titleEn": "Family check-in",
+      "blurb": "Check in with family, ask how they are",
+      "level": "basic",
+      "startNode": "greet",
+      "nodes": {
+        "greet": {
+          "el": "Γεια σου, αγάπη μου! Πώς είσαι; Τι κάνεις;",
+          "en": "Hey, my love! How are you? What are you doing?",
+          "translit": "Ya su, agápi mou! Pós íse? Ti káneis?",
+          "hint": "Say how you are — «Είμαι καλά, μάμα.»",
+          "branches": [
+            {
+              "match": [
+                "καλά",
+                "kala",
+                "καλή",
+                "kali"
+              ],
+              "go": "good"
+            },
+            {
+              "match": [
+                "κούραση",
+                "kourasi",
+                "κούρασ",
+                "kouras"
+              ],
+              "go": "tired"
+            }
+          ],
+          "default": "good",
+          "corrections": [],
+          "end": false
+        },
+        "good": {
+          "el": "Τι ωραίο που είσαι καλά, αγάπη μου!",
+          "en": "How nice that you're well, my love!",
+          "translit": "Ti omórfo pou íse kalá, agápi mou!",
+          "hint": "Yiayia asks if you miss each other next.",
+          "branches": [],
+          "default": "miss",
+          "corrections": [],
+          "end": false
+        },
+        "tired": {
+          "el": "Κούραση, αγάπη μου; Θέλεις να ξαπλώσεις;",
+          "en": "Tired, my love? Would you like to rest?",
+          "translit": "Koúrasi, agápi mou; Théles na xaplóseis?",
+          "hint": "Answer — «Ναι, θα ξαπλώσω.» or «Λίγο, ευχαριστώ.»",
+          "branches": [
+            {
+              "match": [
+                "ναι",
+                "yes"
+              ],
+              "go": "miss"
+            },
+            {
+              "match": [
+                "λίγο",
+                "ligo"
+              ],
+              "go": "miss"
+            }
+          ],
+          "default": "miss",
+          "corrections": [],
+          "end": false
+        },
+        "miss": {
+          "el": "Με λείπεις; Και εσύ με λείπεις;",
+          "en": "Do you miss me? Do you miss me too?",
+          "translit": "Me lípis? Ke esí me lípis;",
+          "hint": "Say yes — «Πολύ!» or «Ναι!»",
+          "branches": [
+            {
+              "match": [
+                "πολύ",
+                "poly",
+                "ναι",
+                "yes"
+              ],
+              "go": "food"
+            },
+            {
+              "match": [
+                "λίγο",
+                "ligo"
+              ],
+              "go": "food"
+            }
+          ],
+          "default": "food",
+          "corrections": [],
+          "end": false
+        },
+        "food": {
+          "el": "Τι ωραίο! Θέλεις να φας κάτι; Έφτιασα φαγητό.",
+          "en": "How nice! Would you like to eat something? I made food.",
+          "translit": "Ti omórfo! Théles na fas kati? Éftiasa fayitó.",
+          "hint": "Accept — «Ναι, τι έφτιαξες;» or decline — «Όχι, ευχαριστώ.»",
+          "branches": [
+            {
+              "match": [
+                "ναι",
+                "yes"
+              ],
+              "go": "whatfood"
+            },
+            {
+              "match": [
+                "όχι",
+                "ochi"
+              ],
+              "go": "visit"
+            }
+          ],
+          "default": "visit",
+          "corrections": [],
+          "end": false
+        },
+        "whatfood": {
+          "el": "Έφτιασα κοκκινιστό μοσχαρίσιο με πατάτες. Ταιριάζει;",
+          "en": "I made braised beef with potatoes. Does it sound good?",
+          "translit": "Éftiasa kokkinistó mosharísio me patátes. Teriázei?",
+          "hint": "Say it sounds good — «Ακούγεται υπέροχο!»",
+          "branches": [
+            {
+              "match": [
+                "ακούγεται",
+                "akougete",
+                "ναι",
+                "yes"
+              ],
+              "go": "visit"
+            }
+          ],
+          "default": "visit",
+          "corrections": [],
+          "end": false
+        },
+        "visit": {
+          "el": "Λοιπόν, πότε έρχεσαι; Σ'περιμένω.",
+          "en": "So when are you coming? I'll be waiting.",
+          "translit": "Loipón, pôte érchese; Sepriméno.",
+          "hint": "Say when — «Σάββατο» or «Στο τέλος της βδομάδας.»",
+          "branches": [
+            {
+              "match": [
+                "σάββα",
+                "savva",
+                "Σάββα"
+              ],
+              "go": "bye"
+            },
+            {
+              "match": [
+                "βδομά",
+                "vdoma"
+              ],
+              "go": "bye"
+            }
+          ],
+          "default": "bye",
+          "corrections": [],
+          "end": false
+        },
+        "bye": {
+          "el": "Τα λέμε σύντομα! Φιλήστε από μέρους μου!",
+          "en": "See you soon! Say hi from me!",
+          "translit": "Ta léme sínontoma! Filíste apó mérus mu!",
+          "hint": "",
+          "branches": [],
+          "default": null,
+          "corrections": [],
+          "end": true
+        }
+      }
+    },
+    {
+      "id": "directions",
+      "title": "Ρωτάω κατεύθυνση",
+      "titleEn": "Asking directions",
+      "blurb": "Ask how to get to a place and follow the directions",
+      "level": "intermediate",
+      "startNode": "greet",
+      "nodes": {
+        "greet": {
+          "el": "Ναι; Τι θέλεις;",
+          "en": "Yes? What do you want?",
+          "translit": "Ne? Ti théles?",
+          "hint": "Ask the way — «Συγνώμη, πώς πάω στη πλατεία;»",
+          "branches": [
+            {
+              "match": [
+                "πλατεία",
+                "plateia"
+              ],
+              "go": "to_square"
+            },
+            {
+              "match": [
+                "σταθμό",
+                "stathmo",
+                "στάση",
+                "stasi"
+              ],
+              "go": "to_stop"
+            },
+            {
+              "match": [
+                "μουσείο",
+                "mouseio"
+              ],
+              "go": "to_museum"
+            }
+          ],
+          "default": "help",
+          "corrections": [
+            {
+              "if": [
+                "πού είμαι"
+              ],
+              "el": "Για κατεύθυνση λέμε «Πώς πάω σε…»; — όχι «πού είμαι»!",
+              "en": "For directions we say «Pós páo se…?» — not «poú íme» (that's 'where am I').",
+              "translit": "",
+              "hint": "",
+              "retry": "greet"
+            }
+          ],
+          "end": false
+        },
+        "to_square": {
+          "el": "Στην πλατεία; Πάμε ευθεία, μετά δεξιά. Είναι πέντε λεπτά.",
+          "en": "To the square? Go straight, then right. It's five minutes.",
+          "translit": "Ti plateía; Páme efthiá, meta dexiá. Íne pénte leptá.",
+          "hint": "Confirm — «Ευχαριστώ πολύ!»",
+          "branches": [
+            {
+              "match": [
+                "ευχαριστώ",
+                "efharistó"
+              ],
+              "go": "confirm"
+            }
+          ],
+          "default": "confirm",
+          "corrections": [],
+          "end": false
+        },
+        "to_stop": {
+          "el": "Στη στάση; Περπάτα ευθεία ώς το φως, μετά αριστερά.",
+          "en": "To the stop? Walk straight to the light, then left.",
+          "translit": "Ti stási; Perpáta efthiá vos to fos, meta aristerá.",
+          "hint": "Confirm — «Ευχαριστώ!»",
+          "branches": [
+            {
+              "match": [
+                "ευχαριστώ",
+                "efharistó"
+              ],
+              "go": "confirm"
+            }
+          ],
+          "default": "confirm",
+          "corrections": [],
+          "end": false
+        },
+        "to_museum": {
+          "el": "Στο μουσείο; Πάμε δεξιά, μετά αριστερά. Δεν είναι μακριά.",
+          "en": "To the museum? Go right, then left. It's not far.",
+          "translit": "To mouseío; Páme dexiá, meta aristerá. Den íne makriá.",
+          "hint": "Confirm — «Ευχαριστώ πολύ!»",
+          "branches": [
+            {
+              "match": [
+                "ευχαριστώ",
+                "efharistó"
+              ],
+              "go": "confirm"
+            }
+          ],
+          "default": "confirm",
+          "corrections": [],
+          "end": false
+        },
+        "confirm": {
+          "el": "Κάτι άλλο;",
+          "en": "Anything else?",
+          "translit": "Kati alo?",
+          "hint": "Say no thanks — «Όχι, ευχαριστώ.» or ask more.",
+          "branches": [
+            {
+              "match": [
+                "όχι",
+                "ochi",
+                "δεν",
+                "den"
+              ],
+              "go": "bye"
+            },
+            {
+              "match": [
+                "ναι",
+                "yes"
+              ],
+              "go": "help"
+            }
+          ],
+          "default": "bye",
+          "corrections": [],
+          "end": false
+        },
+        "help": {
+          "el": "Πες μου πώς το βρήκες. Είμαι εδώ να βοηθήσω.",
+          "en": "Tell me how you found it. I'm here to help.",
+          "translit": "Pes mou pos to vríkes. Íme edó na vithíso.",
+          "hint": "Ask again — «Πώς πάω στη πλατεία;»",
+          "branches": [
+            {
+              "match": [
+                "πλατεία",
+                "plateia"
+              ],
+              "go": "to_square"
+            },
+            {
+              "match": [
+                "σταθμό",
+                "stathmo"
+              ],
+              "go": "to_stop"
+            },
+            {
+              "match": [
+                "μουσείο",
+                "mouseio"
+              ],
+              "go": "to_museum"
+            }
+          ],
+          "default": "bye",
+          "corrections": [],
+          "end": false
+        },
+        "bye": {
+          "el": "Καλή σου μέρα! Προσοχή στο δρόμο!",
+          "en": "Have a good day! Be careful on the road!",
+          "translit": "Kalí sou míra! Prosohé sto drómo!",
+          "hint": "",
+          "branches": [],
+          "default": null,
+          "corrections": [],
+          "end": true
+        }
+      }
+    }
+  ]
+}

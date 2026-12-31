@@ -1,0 +1,49 @@
+# Model artifacts — fetched by ml/fetch_models.py, never committed
+models/cache/
+models/*.bin
+models/*.onnx
+models/*.spm
+models/*.gguf
+models/*.traineddata
+models/hfname/
+
+# Generated spike audio
+ml/spike/audio/*.wav
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Android SDK — vendored locally for self-contained builds, never committed
+android-sdk/
+# Vulkan SDK (LunarG) — build-time tooling for the ggml Vulkan backend
+# (glslc shader compiler + headers). Vendored in-project, never committed.
+vulkansdk/
+local.properties
+.gradle/
+build/
+*.apk
+*.apks
+*.aab
+*.keystore
+
+# Vendored toolchain (in-project JDK) + copied on-device model assets.
+# Large binaries, populated locally (see ml/setup_app_assets.sh), never committed.
+# Exception: the tiny debug OCR sample (bundled asset for the x86_64 emulator
+# overlay test — DebugOcrHook); without it the debug photo flow has nothing to show.
+tools/*
+!tools/make_device_apks.sh
+app-src/app/src/main/assets/*
+!app-src/app/src/main/assets/debug_ocr_sample.png
+# Install-time Play Asset Delivery pack weights (copied by ml/setup_app_assets.sh).
+app-src/models/src/main/assets/
+
+# Native CMake build artifacts + the vendored whisper.cpp / llama.cpp source trees.
+# Both are pinned third-party (MIT) dependencies — fetched on demand, never
+# committed (the pins live in the ml/setup_* scripts).
+app-src/app/.cxx/
+app-src/app/src/main/cpp/whisper.cpp/
+app-src/app/src/main/cpp/llama.cpp/
+# bundletool build/install logs (tools/make_device_apks.sh)
+.bundletool.log

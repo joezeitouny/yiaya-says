@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Yiayia Says</title>
+<meta name="description" content="Privacy policy for Yiayia Says, the 100% offline Greek learning app. No data is collected — the app has no internet permission.">
+<style>
+  :root { --terracotta: #CE6A4E; --cream: #FDF6EC; --ink: #2b2420; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, 'Times New Roman', serif; background: var(--cream); color: var(--ink); line-height: 1.65; }
+  header { background: var(--terracotta); color: #fff; padding: 2.2rem 1.2rem 1.8rem; text-align: center; }
+  header h1 { margin: 0 0 .35rem; font-size: 1.65rem; letter-spacing: .02em; }
+  header p { margin: 0; opacity: .92; font-size: .95rem; }
+  main { max-width: 46rem; margin: 0 auto; padding: 1.6rem 1.2rem 3rem; }
+  h2 { color: var(--terracotta); font-size: 1.15rem; margin: 1.9rem 0 .5rem; border-bottom: 2px solid rgba(206,106,78,.25); padding-bottom: .25rem; }
+  .summary { background: #fff; border-left: 4px solid var(--terracotta); border-radius: 8px; padding: 1rem 1.1rem; box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  ul { padding-left: 1.3rem; }
+  li { margin: .35rem 0; }
+  code { background: rgba(206,106,78,.12); padding: .1rem .35rem; border-radius: 4px; font-size: .9em; }
+  footer { text-align: center; color: #8a7a6d; font-size: .85rem; padding: 1.5rem; }
+  a { color: var(--terracotta); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Yiayia Says — Privacy Policy</h1>
+  <p>Effective date: 30 December 2026 &nbsp;·&nbsp; Developer: Joe Zeitouny</p>
+</header>
+<main>
+
+  <div class="summary">
+    <strong>In short:</strong> Yiayia Says is a <strong>100% offline</strong> app. It does not
+    collect, transmit, or share any personal data. The app does not hold the internet
+    permission — nothing you do in the app can leave your device.
+  </div>
+
+  <h2>Information we collect</h2>
+  <p><strong>None.</strong> There is no account, no analytics, no advertising, no crash
+  reporting, and no tracking of any kind. The app declares no INTERNET permission (it is
+  removed at the manifest level, not merely unused), so transmitting your data is
+  technically impossible.</p>
+
+  <h2>On-device processing</h2>
+  <ul>
+    <li><strong>Microphone (speech practice):</strong> audio you record is transcribed locally
+    by an on-device speech-recognition model (whisper.cpp) and is used only to power the
+    exercise. It is not stored, not uploaded, and not shared.</li>
+    <li><strong>Photos (translation):</strong> images you pick are processed on-device by the
+    OCR engine (Tesseract). Photos are selected through the Android system photo picker —
+    the app never scans your gallery, and images are never uploaded.</li>
+    <li><strong>Translation:</strong> runs entirely on your device using neural models bundled
+    with the app (Opus-MT). No text is sent anywhere.</li>
+    <li><strong>Text-to-speech:</strong> the app uses the text-to-speech engine already
+    installed on your device (for example, the Greek voice you downloaded). The engine is a
+    separate system component governed by its own provider's policy; the app itself records
+    and sends nothing.</li>
+    <li><strong>Progress and settings:</strong> stored only in the app's private database on
+    your device. Uninstalling the app deletes them permanently.</li>
+  </ul>
+
+  <h2>Permissions</h2>
+  <p>The app requests exactly one runtime permission:</p>
+  <ul>
+    <li><strong>Microphone</strong> — required for speech-practice exercises; transcription
+    happens on-device.</li>
+  </ul>
+  <p>Photos are chosen via the system photo picker, which requires no permission. No camera,
+  storage, location, or network permissions are declared.</p>
+
+  <h2>Children</h2>
+  <p>The app is not directed to children under 13, and it collects no data from anyone —
+  including children.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy ever changes, the updated version will be posted at this URL with a new
+  effective date. Because the app collects no data, any future change would be announced
+  through the Play Store listing as well.</p>
+
+  <h2>Contact</h2>
+  <p>Joe Zeitouny — <a href="mailto:joezeitouny@gmail.com">joezeitouny@gmail.com</a></p>
+
+</main>
+<footer>
+  Yiayia Says · Learn Greek — 100% offline · <a href="https://github.com/joezeitouny/yiaya-says">Source of this page</a>
+</footer>
+</body>
+</html>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Window background matches LightColors.background (Theme.kt) so the
+         pre-Compose window / system splash blends into the first frame.
+         In dark mode values-night/themes.xml + values-night/colors.xml take
+         over — without them the light Material window background showed
+         through the intro screen on dark-mode phones (fixed in v0.12.0). -->
+    <style name="Theme.YiayiaSays" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
+</resources>

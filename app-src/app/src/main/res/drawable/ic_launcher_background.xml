@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Yiayia Says launcher background: warm terracotta (v0.15.1 redesign,
+     replaces the old Greek blue #0D5EAF to match the yiayia persona). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#CE6A4E" android:pathData="M0,0h108v108h-108z" />
+</vector>

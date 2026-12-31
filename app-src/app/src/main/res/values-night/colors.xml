@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark-mode window background; mirrors DarkColors.background in
+         ui/theme/Theme.kt (kept in sync manually). -->
+    <color name="window_background">#1A1C1E</color>
+</resources>

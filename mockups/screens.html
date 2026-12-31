@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yiayia Says — Screen Mockups</title>
+<style>
+  .wrap { display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; padding: 8px 0 24px; }
+  .phone { width: 300px; border: 1px solid var(--border); border-radius: 24px; overflow: hidden; background: var(--card); flex: 0 1 300px; }
+  .phone h3 { margin: 0; padding: 10px 14px; font-size: 13px; border-bottom: 1px solid var(--border); color: var(--muted-foreground); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+  .screen { padding: 14px; font-size: 14px; line-height: 1.45; }
+  .greek { font-size: 17px; }
+  .translit { color: var(--muted-foreground); font-size: 12.5px; font-style: italic; }
+  .en { color: var(--muted-foreground); font-size: 13px; }
+  .chip { display: inline-block; padding: 3px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: 11.5px; margin: 2px 4px 2px 0; color: var(--muted-foreground); }
+  .chip.on { background: var(--accent); color: var(--card); border-color: var(--accent); }
+  .btn { display: block; text-align: center; padding: 9px 12px; border-radius: 12px; background: var(--accent); color: var(--card); font-weight: 600; font-size: 14px; margin-top: 10px; }
+  .btn.ghost { background: transparent; color: var(--foreground); border: 1px solid var(--border); }
+  .row { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .row:last-child { border-bottom: none; }
+  .stat { display: flex; gap: 10px; margin-bottom: 12px; }
+  .stat div { flex: 1; border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; text-align: center; }
+  .stat b { display: block; font-size: 18px; }
+  .stat span { font-size: 11px; color: var(--muted-foreground); }
+  .mic { width: 84px; height: 84px; border-radius: 50%; background: var(--accent); color: var(--card); display: flex; align-items: center; justify-content: center; font-size: 30px; margin: 14px auto 6px; }
+  .bubble { border: 1px solid var(--border); border-radius: 14px; padding: 8px 12px; margin: 6px 0; max-width: 85%; }
+  .bubble.them { border-top-left-radius: 4px; }
+  .bubble.me { margin-left: auto; border-top-right-radius: 4px; background: var(--accent); color: var(--card); border-color: var(--accent); }
+  .bubble .who { font-size: 10.5px; color: var(--muted-foreground); text-transform: uppercase; letter-spacing: .05em; }
+  .bubble.me .who { color: var(--card); opacity: .75; }
+  .score { text-align: center; font-size: 13px; color: var(--muted-foreground); margin-top: 8px; }
+  .progress { height: 6px; border-radius: 3px; background: var(--border); overflow: hidden; margin: 8px 0 4px; }
+  .progress i { display: block; height: 100%; width: 42%; background: var(--accent); }
+  .note { color: var(--muted-foreground); font-size: 12px; margin: 0 0 14px; }
+  h1 { font-size: 19px; margin: 4px 0 2px; }
+</style>
+</head>
+<body>
+<h1>Yiayia Says — key screens (mockup)</h1>
+<p class="note">Offline Greek trainer · Kotlin + Jetpack Compose · whisper.cpp Greek STT · Opus-MT offline translation · system Greek TTS</p>
+
+<div class="wrap">
+
+  <div class="phone">
+    <h3>Home</h3>
+    <div class="screen">
+      <div class="stat">
+        <div><b>6</b><span>day streak</span></div>
+        <div><b>14</b><span>reviews due</span></div>
+        <div><b>A1</b><span>level</span></div>
+      </div>
+      <div style="font-weight:600">Today's lesson</div>
+      <div class="en">Unit 1 · Ordering at the café</div>
+      <div class="progress"><i></i></div>
+      <div class="en">42% through unit</div>
+      <div class="btn">Continue lesson</div>
+      <div class="btn ghost">Review flashcards</div>
+      <div style="margin-top:12px">
+        <span class="chip">Lessons</span><span class="chip">Practice</span><span class="chip on">Speak</span><span class="chip">Phrasebook</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phone">
+    <h3>Lesson player</h3>
+    <div class="screen">
+      <div class="en">Unit 1 · Lesson 3 of 8 · Café</div>
+      <div class="progress"><i style="width:38%"></i></div>
+      <div class="greek">Ένα φραπέ, παρακαλώ.</div>
+      <div class="translit">Éna frappé, parakaló.</div>
+      <div class="en">One frappé, please.</div>
+      <div style="margin:10px 0"><span class="chip on">🔊 Normal</span><span class="chip">🐢 Slow</span><span class="chip">Translit: on</span></div>
+      <div class="chip">grammar:_accusative</div><div class="chip">culture: frappé ≠ espresso</div>
+      <div class="btn">Next</div>
+      <div class="btn ghost">Mark as known ✓</div>
+    </div>
+  </div>
+
+  <div class="phone">
+    <h3>Practice — Repeat &amp; Match</h3>
+    <div class="screen">
+      <div class="en">Say this in Greek:</div>
+      <div class="greek" style="font-weight:600">"Good morning!"</div>
+      <div class="mic">🎙</div>
+      <div class="score">listening…</div>
+      <div class="bubble them" style="margin-top:12px">
+        <div class="who">Heard</div>
+        <div class="greek">Καλημέρα!</div>
+        <div class="translit">Kaliméra!</div>
+      </div>
+      <div class="score">✓ Clear pronunciation · 96% match</div>
+      <div class="btn ghost">Try again</div>
+      <div class="btn">Next phrase</div>
+    </div>
+  </div>
+
+  <div class="phone">
+    <h3>Speak — scenario: Café</h3>
+    <div class="screen">
+      <div class="en">Role-play · you are the customer</div>
+      <div class="bubble them"><div class="who">Barista</div><div class="greek">Καλημέρα! Τι θα θέλατε;</div><div class="translit">What would you like?</div></div>
+      <div class="bubble me"><div class="who">You</div><div class="greek">Δύο καφέ, παρακαλώ.</div><div class="translit" style="color:inherit;opacity:.75">Two coffees, please.</div></div>
+      <div class="bubble them"><div class="who">Barista</div><div class="greek">Μαζί ή για εδώ;</div><div class="translit">Together or for here?</div></div>
+      <div class="mic" style="width:60px;height:60px;font-size:22px;margin:10px auto 2px">🎙</div>
+      <div class="score">tap to answer · 💡 hint available</div>
+      <div class="btn ghost">Show hint</div>
+    </div>
+  </div>
+
+  <div class="phone">
+    <h3>Translate (voice mode)</h3>
+    <div class="screen">
+      <div class="row"><span style="font-weight:600">English → Greek</span><span class="chip on">EN→EL</span></div>
+      <div class="greek">Πού είναι τουαλέτα;</div>
+      <div class="translit">Pú íne tuasléta?</div>
+      <div class="en">Where is the toilet?</div>
+      <div style="margin-top:8px"><span class="chip">🔊 Speak Greek</span><span class="chip">☆ Save to phrasebook</span></div>
+      <div class="btn ghost" style="margin-top:12px">🎙 Speak in English…</div>
+      <div class="score">offline · Opus-MT on device · no network</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

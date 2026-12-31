@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark-mode window theme (v0.12.0). The base values/themes.xml used a
+         LIGHT Material parent, so its white windowBackground showed through
+         any Compose content that didn't paint its own background — most
+         visibly the intro screen on dark-mode phones.
+         Compose already followed the system dark mode via
+         isSystemInDarkTheme(); this makes the window layer agree. -->
+    <style name="Theme.YiayiaSays" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+    </style>
+</resources>
